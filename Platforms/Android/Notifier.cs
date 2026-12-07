@@ -96,7 +96,7 @@ public static class Notifier
 
         var (body, big) = Content(h, now);
         var b = new NotificationCompat.Builder(c, Channel)
-            .SetSmallIcon(Android.Resource.Drawable.IcDialogInfo)
+            .SetSmallIcon(NamajHabits.Resource.Drawable.ic_stat)
             .SetContentTitle(h.Title)
             .SetContentText(body)
             .SetStyle(new NotificationCompat.BigTextStyle().BigText(big))
