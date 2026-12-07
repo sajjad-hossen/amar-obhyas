@@ -8,9 +8,9 @@ namespace NamajHabits;
 public static class Notifier
 {
     public const string Channel = "habits_bn";
-    public const string ActFire = "com.example.namajhabits.FIRE";
-    public const string ActYes = "com.example.namajhabits.YES";
-    public const string ActLater = "com.example.namajhabits.LATER";
+    public const string ActFire = "com.sajjadhossen.amarobhyas.FIRE";
+    public const string ActYes = "com.sajjadhossen.amarobhyas.YES";
+    public const string ActLater = "com.sajjadhossen.amarobhyas.LATER";
     const string ExtraId = "id";
 
     static PendingIntentFlags Flags => PendingIntentFlags.UpdateCurrent | PendingIntentFlags.Immutable;

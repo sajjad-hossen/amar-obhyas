@@ -39,10 +39,30 @@ public partial class MainPage : ContentPage
         var ctx = Android.App.Application.Context;
         Notifier.EnsureChannel(ctx);
         Notifier.RescheduleAll(ctx);
+        Reload();
+        await AskExactAlarmAsync(ctx);
 #endif
         _ = Task.Run(LibraryApi.PrefetchToday);
         Reload();
     }
+
+#if ANDROID
+    // Android ১৪+ এ সঠিক সময়ের অ্যালার্ম ডিফল্টভাবে বন্ধ — ব্যবহারকারীকে সেটিংসে অনুমতি দিতে বলি
+    async Task AskExactAlarmAsync(Android.Content.Context ctx)
+    {
+        if (!OperatingSystem.IsAndroidVersionAtLeast(31)) return;
+        var am = (Android.App.AlarmManager)ctx.GetSystemService(Android.Content.Context.AlarmService)!;
+        if (am.CanScheduleExactAlarms()) return;
+        var ok = await DisplayAlertAsync("সঠিক সময়ে রিমাইন্ডার", "নামাজ ও অন্যান্য রিমাইন্ডার ঠিক সময়ে পেতে 'অ্যালার্ম ও রিমাইন্ডার' অনুমতি চালু করুন।", "সেটিংসে যান", "পরে");
+        if (ok)
+        {
+            var i = new Android.Content.Intent(Android.Provider.Settings.ActionRequestScheduleExactAlarm,
+                Android.Net.Uri.Parse("package:" + ctx.PackageName));
+            i.AddFlags(Android.Content.ActivityFlags.NewTask);
+            ctx.StartActivity(i);
+        }
+    }
+#endif
 
     void Reload()
     {
